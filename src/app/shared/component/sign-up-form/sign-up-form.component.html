@@ -1,0 +1,146 @@
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card rounded">
+            <div class="card-body">
+                <form #formRef="ngForm" (ngSubmit)="onSignUp()">
+                    <div class="form-group">
+                        <label for="username">UserName*</label>
+                        <input class="form-control" id="username"
+                         ngModel 
+                         required
+                         minlength="8"
+                         maxlength="12"
+                         pattern="[a-zA-Z]+" 
+                         name="username"
+                        #userName="ngModel">
+
+                        <strong 
+                        *ngIf="userName.touched && userName.hasError('required')"
+                        class="text-danger">
+                            Input field is required !!
+                        </strong>
+
+                        <strong 
+                        *ngIf="userName.dirty && userName.hasError('minlength')"
+                        class="text-danger">
+                            Input field length is {{userName.errors?.['minlength'].requiredLength}}
+                             and the actual length is {{userName.errors?.['minlength'].actualLength}}
+                        </strong>
+
+                        <strong 
+                        *ngIf="userName.value.length == 12"
+                        class="text-success">
+                            Max length is 12 !!
+                        </strong>
+
+                        <strong 
+                        *ngIf="userName.dirty && userName.hasError('pattern')"
+                        class="text-danger">
+                            Input field should be alphabets only !!!
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input class="form-control"
+                        id="email"
+                        ngModel
+                        name="email"
+                        #email="ngModel"
+                        required
+                        pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                        >
+
+                        <strong
+                        *ngIf="email.touched && email.hasError('required')"
+                        class="text-danger">
+                            Input field is required !!!
+                        </strong>
+
+                        <strong 
+                        *ngIf="email.dirty && email.hasError('pattern')"
+                        class="text-danger">
+                            Invalid email id !!
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile No*</label>
+                        <input class="form-control" id="mobile"
+                        ngModel
+                        required
+                        name="mobile"
+                        #mobile="ngModel"
+                        maxlength="10"
+                        pattern="^[6-9]\d{9}$"
+                        type="tel">
+
+                         <strong 
+                        *ngIf="mobile.touched && mobile.hasError('required')"
+                        class="text-danger">
+                            Mobile is required field !!!
+                        </strong>
+
+                        <strong
+                        *ngIf="mobile.dirty && mobile.hasError('pattern')"
+                        class="text-danger">
+                            mobile number should be start from 6 to 9
+                            Enter valid ten digit mobile number !!!
+                        </strong>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isSubscribe">
+                            <input type="checkbox"
+                            ngModel
+                            name="isSubscribe" 
+                            >
+                            isSubscribe
+                        </label>
+                    </div>
+
+                    <div class="form-group m-0 p-0" *ngFor="let cont of contact">
+                        <label [for]="cont.name">
+                            <input type="radio"
+                            [value]="cont.name"
+                            ngModel
+                            [id]="cont.name"
+                            [name]="cont.name"
+                            >
+                            {{cont.name}}
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password*</label>
+                        <input class="form-control" id="password"
+                        ngModel
+                        required
+                        pattern="^(?=.[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$"
+                        name="password"
+                        #password="ngModel"
+                        minlength="6"
+                        >
+                        <strong 
+                        *ngIf="password.touched && password.hasError('required')"
+                        class="text-danger">
+                            Password is required field !!!
+                        </strong>
+
+                         <strong 
+                        *ngIf="password.dirty && password.hasError('pattern')"
+                        class="text-danger">
+                            Password should content 1 specail(@), 1 uppercase(A), 1 lowecase(a) and nummber(1) are required !!!
+                        </strong>
+
+                        
+
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block">SignUp</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
